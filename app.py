@@ -2467,20 +2467,19 @@ else:
             },
         )
 
+
         cdf_fig.add_vline(
             x=threshold,
             line_dash="dash",
             line_color="#EF4444",
-            annotation_text="Failure threshold",
-            annotation_position="top left",
+            annotation_text=None,
         )
 
         cdf_fig.add_vline(
             x=predicted_yield,
             line_dash="solid",
             line_color="#16A34A",
-            annotation_text="Predicted yield",
-            annotation_position="top right",
+            annotation_text=None,
         )
 
         left_mask = x_values <= threshold
@@ -2496,34 +2495,53 @@ else:
         )
 
         cdf_fig.update_layout(
-            height=300,
+            height=280,
             autosize=True,
-            margin=dict(l=12, r=12, t=45, b=45),
-            showlegend=False,
+            margin=dict(l=10, r=10, t=35, b=45),
+            font=dict(size=10),
             title=dict(
                 text="Yield failure distribution",
+                font=dict(size=14),
                 x=0.02,
-                xanchor="left",
-                font=dict(size=15),
             ),
-            font=dict(size=11),
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="left",
+                x=0,
+                font=dict(size=10),
+            ),
             xaxis=dict(
-                title=dict(text="Yield (tons/ha)", font=dict(size=11)),
+                title="Yield (tons/ha)",
                 automargin=True,
-                fixedrange=True,
+                tickfont=dict(size=9),
             ),
             yaxis=dict(
                 title=None,
                 showticklabels=False,
-                showgrid=True,
-                zeroline=False,
-                fixedrange=True,
             ),
+            showlegend=True,
         )
 
         cdf_fig.update_traces(
             line=dict(color="#3B82F6", width=2.5),
             selector=dict(mode="lines"),
+        )
+
+        # Add compact legend entries for the two vertical markers.
+        cdf_fig.add_scatter(
+            x=[None], y=[None],
+            mode="lines",
+            line=dict(color="#EF4444", dash="dash"),
+            name="Failure threshold",
+        )
+
+        cdf_fig.add_scatter(
+            x=[None], y=[None],
+            mode="lines",
+            line=dict(color="#16A34A"),
+            name="Predicted yield",
         )
 
         st.plotly_chart(
@@ -2532,7 +2550,6 @@ else:
             config={
                 "responsive": True,
                 "displayModeBar": False,
-                "scrollZoom": False,
             },
         )
 
