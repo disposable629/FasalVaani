@@ -49,7 +49,7 @@ REQUIRED_DISTRICTS = {
 }
 
 st.set_page_config(
-    page_title="Maharashtra Crop Yield Monitor",
+    page_title="Fasal Vaani",
     page_icon="🌾",
     layout="wide",
 )
@@ -67,7 +67,7 @@ LANGUAGES = {
 
 TRANSLATIONS = {
     "en": {
-        "title": "🌾 Maharashtra Crop Yield Monitor",
+        "title": "🌾 Fasal Vaani",
         "year": "crop outlook · Maharashtra",
         "outlook": "Crop risk outlook",
         "predicted": "Predicted yield",
@@ -104,7 +104,7 @@ TRANSLATIONS = {
     },
 
     "mr": {
-        "title": "🌾 महाराष्ट्र पीक उत्पादन निरीक्षण",
+        "title": "🌾 फसल वाणी",
         "year": "पीक अंदाज · महाराष्ट्र",
         "outlook": "पीक जोखीम अंदाज",
         "predicted": "अंदाजित पीक उत्पादन",
@@ -141,7 +141,7 @@ TRANSLATIONS = {
     },
 
     "hi": {
-        "title": "🌾 महाराष्ट्र फसल उत्पादन निगरानी",
+        "title": "🌾 फसल वाणी",
         "year": "फसल पूर्वानुमान · महाराष्ट्र",
         "outlook": "फसल जोखिम पूर्वानुमान",
         "predicted": "अनुमानित फसल उत्पादन",
