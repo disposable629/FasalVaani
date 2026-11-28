@@ -2479,7 +2479,7 @@ else:
             x=predicted_yield,
             line_dash="solid",
             line_color="#16A34A",
-            annotation_text="Predicted yield",
+            # annotation_text="Predicted yield",
             annotation_position="top right",
         )
 
