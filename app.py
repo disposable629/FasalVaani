@@ -2444,21 +2444,13 @@ else:
 
         # Modelled yield distribution.
 
-        x_min = (
-            min(threshold, predicted_yield)
-            - 4 * sigma
-        )
 
-        x_max = (
-            max(threshold, predicted_yield)
-            + 4 * sigma
-        )
+        # Modelled yield distribution
 
-        x_values = np.linspace(
-            x_min,
-            x_max,
-            500,
-        )
+        x_min = min(threshold, predicted_yield) - 4 * sigma
+        x_max = max(threshold, predicted_yield) + 4 * sigma
+
+        x_values = np.linspace(x_min, x_max, 500)
 
         pdf_values = norm.pdf(
             x_values,
@@ -2473,36 +2465,77 @@ else:
                 "x": "Yield (tons/ha)",
                 "y": "Probability density",
             },
-            title="Assumed yield distribution and failure threshold",
         )
 
         cdf_fig.add_vline(
             x=threshold,
             line_dash="dash",
-            annotation_text=f"Failure threshold: {threshold:.3f}",
+            line_color="#EF4444",
+            annotation_text="Failure threshold",
+            annotation_position="top left",
         )
 
         cdf_fig.add_vline(
             x=predicted_yield,
             line_dash="solid",
+            line_color="#16A34A",
+            annotation_text="Predicted yield",
+            annotation_position="top right",
         )
 
-        left_mask = (
-            x_values <= threshold
-        )
+        left_mask = x_values <= threshold
 
         cdf_fig.add_scatter(
             x=x_values[left_mask],
             y=pdf_values[left_mask],
             mode="lines",
             fill="tozeroy",
+            fillcolor="rgba(239,68,68,0.20)",
+            line=dict(width=0),
             name=f"Failure region ({probability:.1%})",
+        )
+
+        cdf_fig.update_layout(
+            height=300,
+            autosize=True,
+            margin=dict(l=12, r=12, t=45, b=45),
+            showlegend=False,
+            title=dict(
+                text="Yield failure distribution",
+                x=0.02,
+                xanchor="left",
+                font=dict(size=15),
+            ),
+            font=dict(size=11),
+            xaxis=dict(
+                title=dict(text="Yield (tons/ha)", font=dict(size=11)),
+                automargin=True,
+                fixedrange=True,
+            ),
+            yaxis=dict(
+                title=None,
+                showticklabels=False,
+                showgrid=True,
+                zeroline=False,
+                fixedrange=True,
+            ),
+        )
+
+        cdf_fig.update_traces(
+            line=dict(color="#3B82F6", width=2.5),
+            selector=dict(mode="lines"),
         )
 
         st.plotly_chart(
             cdf_fig,
             use_container_width=True,
+            config={
+                "responsive": True,
+                "displayModeBar": False,
+                "scrollZoom": False,
+            },
         )
+
 
     # --------------------------------------------------------
     # 5. MODEL AND DATA AUDIT
